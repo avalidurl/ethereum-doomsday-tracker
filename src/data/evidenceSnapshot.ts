@@ -5,7 +5,7 @@ import { PAGE_UPDATED, PAGE_VERSION } from "../sim/model";
  * Shared by the cached evidence snapshot and the Sources table — keep them identical.
  *
  * Reader-facing distinctions (do not blur these):
- * - Reviewed offline = owner read the cited materials before publish (13 full, 4 partial).
+ * - Reviewed offline = owner read the cited materials before publish (17 full, 5 partial).
  * - Context / narrative only = cited for background or examples; feeds no number in the model.
  * - Published results described = numbers/claims taken from papers/pages; harnesses not run here.
  * - Informs mechanism only = may shape narrative/framing; not a quantitatively fitted leaf hazard.
@@ -97,9 +97,9 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     title: "Ethereum Hive",
     url: "https://hive.ethpandaops.io/",
     coverage: "partial",
-    scope: "Public discovery.json + mainnet listing.jsonl aggregate — not every suite result file",
+    scope: "Public discovery.json + mainnet listing.jsonl aggregate for 23 Nov–7 Dec 2026 (102.5M tests, 0.40% fails) — not every suite result file",
     statusLabel:
-      "Reviewed offline · partial (public listing) · static summary on this page (not live-fetched) · not a calibrated L1 outage rate",
+      "Reviewed offline · partial (public listing, 23 Nov–7 Dec 2026: 0.40% fails) · static summary on this page (not live-fetched) · not a calibrated L1 outage rate",
     executedHere: false,
   },
   {
@@ -117,11 +117,11 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     id: "lighthouse-10569",
     title: "Lighthouse PR #10569: pubkey cache fix before Gloas",
     url: "https://github.com/sigp/lighthouse/pull/10569",
-    listedDate: "2026-11-12",
+    listedDate: "2026-11-26",
     coverage: "full",
-    scope: "Pull request description; still open (not merged) when checked on 17 Nov 2026",
+    scope: "Pull request description; merged 26 Nov 2026 (opened 12 Nov 2026)",
     statusLabel:
-      "Reviewed offline · full (PR description; open, not merged, as of 17 Nov 2026) · narrative client-bug example only; not used as an outage rate",
+      "Reviewed offline · full (PR description; merged 26 Nov 2026) · narrative client-bug example only; not used as an outage rate",
     executedHere: false,
   },
   {
@@ -138,13 +138,57 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
   },
   {
     id: "ionq-ecdlp",
-    title: "IonQ trapped-ion ECDLP estimate (arXiv 2609.05625)",
+    title: "IonQ trapped-ion ECDLP estimate (arXiv 2609.05625 / IACR ePrint 2026/1916)",
     url: "https://arxiv.org/abs/2609.05625",
     listedDate: "2026-09-04",
     coverage: "partial",
-    scope: "Abstract, contributions and runtime/footprint summary of the paper PDF",
+    scope: "Abstract, contributions, overview/architecture and conclusion of the paper PDF (appendices skimmed only); also posted as IACR ePrint 2026/1916; arXiv still v1",
     statusLabel:
-      "Reviewed offline · partial (abstract + summary sections) · slower-hardware counterpart to Google's estimate; resources are not a calendar year; not a fitted capability-year prior",
+      "Reviewed offline · partial (abstract + selected sections; appendices skimmed) · also IACR ePrint 2026/1916; arXiv still v1 · slower-hardware counterpart to Google's estimate; resources are not a calendar year; not a fitted capability-year prior",
+    executedHere: false,
+  },
+  {
+    id: "us-joint-statement-2026-12-02",
+    title: "CISA, ONCD and NSA joint statement on cryptographic discoveries",
+    url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+    listedDate: "2026-12-02",
+    coverage: "full",
+    scope: "Full joint statement (no algorithm named; “do not present an immediate and widespread threat”)",
+    statusLabel:
+      "Reviewed offline · full (statement) · context only for classical / AI-found cryptanalysis; no number assigned; not used in the model",
+    executedHere: false,
+  },
+  {
+    id: "openai-anthropic-crypto-2026-12-05",
+    title: "OpenAI and Anthropic joint statement on recent advances in cryptography",
+    url: "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    listedDate: "2026-12-05",
+    coverage: "full",
+    scope: "Full joint statement (weaknesses in the underlying mathematics; NIST post-quantum standards unaffected; methods withheld)",
+    statusLabel:
+      "Reviewed offline · full (statement) · context only for classical / AI-found cryptanalysis; no number assigned; not used in the model",
+    executedHere: false,
+  },
+  {
+    id: "drake-x-2026-12-03",
+    title: "Justin Drake on an AI-found classical ECDLP attack (secondary coverage)",
+    url: "https://defi-due-diligence.com/news/justin-drake-secp256k1-classical-attack-warning/",
+    listedDate: "2026-12-03",
+    coverage: "partial",
+    scope: "Secondary coverage of an X post (3 Dec 2026); the post itself was not reviewed. Also checked via Unchained. Figures, including an ~85-bit scenario, are marked speculative.",
+    statusLabel:
+      "Reviewed offline · partial (secondary coverage only; X post not reviewed) · speculative remarks; narrative only; no number assigned; not used in the model",
+    executedHere: false,
+  },
+  {
+    id: "ef-bn254-warning",
+    title: "EF: A security warning about the BN254 curve",
+    url: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    listedDate: "2026-12-06",
+    coverage: "full",
+    scope: "EF blog post (Drake, Sanso): BN254 treated as insecure even classically; “Ethereum L1 is not at risk”; names Tornado Cash, RAILGUN, Privacy Pools, and BN254 rollups and bridges",
+    statusLabel:
+      "Reviewed offline · full (post) · app, rollup and bridge risk, outside the resolution criteria; quotes “Ethereum L1 is not at risk”; narrative only; no number assigned",
     executedHere: false,
   },
   {
@@ -153,9 +197,9 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     url: "https://ethereum.org/roadmap/security/quantum-resistance/",
     coverage: "full",
     scope:
-      "ethereum.org quantum-resistance roadmap page (last updated 23 Oct 2026; its activity section is dated April 2026)",
+      "ethereum.org quantum-resistance roadmap page (last updated 23 Oct 2026; its activity section is dated April 2026; now stale against ACDE #250 and later EF posts)",
     statusLabel:
-      "Reviewed offline · full (page last updated 23 Oct 2026; activity section dated April 2026) · informs migration-stage ontology; not a fitted migration-year prior",
+      "Reviewed offline · full (page last updated 23 Oct 2026; activity section dated April 2026; now stale) · informs migration-stage ontology; not a fitted migration-year prior",
     executedHere: false,
   },
   {
@@ -165,6 +209,17 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     listedDate: "2026-09-07",
     coverage: "full",
     scope: "EF Protocol cluster blog post (Dec 2029 quantum-resistance target; plan for Q-day as early as 2030)",
+    statusLabel:
+      "Reviewed offline · full (post) · context for the migration assumption; the assumption itself is unchanged; not a fitted migration-year prior",
+    executedHere: false,
+  },
+  {
+    id: "ef-pqai-0",
+    title: "EF: PQAI #0",
+    url: "https://blog.ethereum.org/2026/11/23/pqai-0",
+    listedDate: "2026-11-23",
+    coverage: "full",
+    scope: "EF blog post: AI treated as a more urgent risk than quantum; 2029 still the internal deadline, with a January review; hash-based keys, accounts and blob commitments",
     statusLabel:
       "Reviewed offline · full (post) · context for the migration assumption; the assumption itself is unchanged; not a fitted migration-year prior",
     executedHere: false,
@@ -186,9 +241,9 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     url: "https://ethlabs.org/writings/pqai27.html",
     listedDate: "2026-11-11",
     coverage: "full",
-    scope: "Ethlabs post (also on Ethereum Magicians) proposing post-quantum readiness in 2027",
+    scope: "Ethlabs post (also on Ethereum Magicians) proposing (plausibly) post-AI, post-quantum readiness in 2027 — cryptography that rests on as few assumptions as possible, not a proof",
     statusLabel:
-      "Reviewed offline · full (post) · unofficial proposal, not adopted; not the EF roadmap; not used in the model",
+      "Reviewed offline · full (post; wording refreshed to “(plausibly) post-AI, not provably”) · unofficial proposal, not adopted; not the EF roadmap; not used in the model",
     executedHere: false,
   },
   {
@@ -220,9 +275,9 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     url: "https://www.metaculus.com/questions/30596/date-of-rsa-2048-quantum-factorization/",
     coverage: "partial",
     scope:
-      "Public embed: resolution criteria, fine print, background, community forecast (snapshot 17 Nov 2026; API history incomplete)",
+      "Public embed: resolution criteria, fine print, background, community forecast (model knots still the 17 Nov 2026 snapshot; later 5 Dec 2026 slice 2029.93/2033.10/2037.78 is being watched, not applied; API history incomplete)",
     statusLabel:
-      "Reviewed offline · partial (criteria + forecast, snapshot 17 Nov 2026: centre Nov 2033) · static summary on this page (not live-fetched) · optional RSA-proxy shape only; not ETH L1 odds",
+      "Reviewed offline · partial (criteria + forecast; model uses 17 Nov 2026 snapshot, centre Nov 2033; latest watched slice 5 Dec 2026 is 2029.93/2033.10/2037.78 and is not applied) · static summary on this page (not live-fetched) · optional RSA-proxy shape only; not ETH L1 odds",
     executedHere: false,
   },
 ] as const;
@@ -243,8 +298,8 @@ export const EVIDENCE_SNAPSHOT = {
   publicationDate: PAGE_UPDATED,
   timezoneNote: "Europe/Istanbul",
   semantics: [
-    "Seventeen cited sources: 13 reviewed in full, 4 in partial scope (Hive public listing; Metaculus public embed; key sections of the IonQ and CyberChainBench papers).",
-    "Six are context or narrative only and feed no number: the EF 2029 target, Drake’s 2028 hope, the Ethlabs 2027 proposal, the Binance theft, and two client-bug examples.",
+    "Twenty-two cited sources: 17 reviewed in full, 5 in partial scope (Hive public listing; Metaculus public embed; key sections of the IonQ and CyberChainBench papers; secondary coverage of Drake’s 3 December 2026 remarks).",
+    "Eleven are context or narrative only and feed no number: the EF 2029 target and PQAI #0 note, Drake’s 2028 hope, the Ethlabs 2027 proposal, the Binance theft, two client-bug examples, the December 2026 classical and AI-found cryptanalysis statements (US agencies, OpenAI and Anthropic, the EF BN254 warning), and secondary coverage of Drake’s 3 December remarks.",
     "Reviewed offline before publish. This page shows a static summary — it does not fetch, scrape, or train on sources when opened.",
     "EVMbench, SCONE, Anthropic’s 2026 exploit study and CyberChainBench: published results are described from their papers/pages; those harnesses are not run on this site. They concern smart contracts, not the base layer.",
     "GRI, Metaculus and Causis are counted as one partly shared signal: Causis calibrates against GRI and builds in the Metaculus forecast.",

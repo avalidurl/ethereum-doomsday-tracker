@@ -63,9 +63,14 @@ export function Essay({ year, scenario, onScenario }: Props) {
           surfaces — consequential for users, addressed by EVMbench and SCONE, but excluded from L1 probability mass
           here.
         </p>
+        <p>
+          The headline figure covers only those two channels: quantum theft and client failures. Classical and AI-found
+          cryptanalysis of elliptic-curve and pairing cryptography — reported in December 2026 by US agencies, OpenAI and
+          Anthropic, and the Ethereum Foundation — is noted below with no number attached. The model has no such leaf.
+        </p>
         <div className="callout">
           Headline “Scenario Yes” is a competing-risk composition under stated assumptions — useful for stress-testing,
-          not a calibrated probability of Ethereum doomsday. Fréchet bounds show what leaf marginals alone identify for
+          not a calibrated probability of Ethereum doomsday. It covers only quantum theft and client failures. Fréchet bounds show what leaf marginals alone identify for
           the union. Epistemic bands are model-spread, not confidence intervals. RSA crowd forecasts and GRI RSA expert
           bands are not copied onto Ethereum ECDSA failure. Calibration: pending until enough pre-frozen, resolved
           proxies exist. Deadline year Y = through end of calendar year Y. Anchor: 2026-11-06 (Europe/Istanbul). Model {`v${PAGE_VERSION}`}.
@@ -179,6 +184,28 @@ export function Essay({ year, scenario, onScenario }: Props) {
           Classical consensus bugs can halt finality or create conflicting finalized views. Quantum theft paths are
           separate. They can correlate in the real world even when the math treats annual hazards as conditionally
           independent given parameters.
+        </p>
+        <h3>Classical and AI-found cryptanalysis (not scored)</h3>
+        <p>
+          In early December 2026, US agencies (a 2 December joint statement from CISA, ONCD and NSA) said American
+          companies had disclosed discoveries that affect some cryptography now in use, while adding that these do not
+          present an immediate and widespread threat; the statement names no algorithm. On 5 December, OpenAI and
+          Anthropic said they had found weaknesses in the underlying mathematics while testing unreleased models; NIST
+          post-quantum standards are not affected, the labs describe this as not an immediate threat, and they withhold
+          methods and timelines.
+        </p>
+        <p>
+          The Ethereum Foundation’s 6 December warning treats the BN254 pairing curve as insecure even against classical,
+          non-quantum attackers, and states that “Ethereum L1 is not at risk.” The exposed surfaces it names — Tornado
+          Cash, RAILGUN, Privacy Pools, and rollups or bridges that use BN254 proofs — sit outside this page’s resolution
+          criteria, which already exclude app, rollup and bridge failures. BLS12-381, the consensus signature curve, is
+          a finality concern under the client-failure leaf, but this page assigns it no separate number.
+        </p>
+        <p>
+          Secondary coverage of remarks by Justin Drake on 3 December reports a claim that secp256k1 can no longer be
+          considered unconditionally safe, and a speculative figure of about 85-bit security under a 2^(n/3) scenario he
+          marked as speculation. The X post itself was not reviewed here. This whole cluster is narrative only: it is not
+          given a probability and does not move the headline.
         </p>
         <ul className="subs">
           <li>Application security is separate</li>
@@ -328,14 +355,15 @@ export function Essay({ year, scenario, onScenario }: Props) {
           Hive-style matrices cross clients with test families: pass / fail / unsupported / unknown. Useful for
           monitoring diversity. Offline review covered the public listing aggregate (partial scope). This page keeps a
           static summary and does not live-fetch Hive. Client health is not a calibrated L1 outage rate, and no direct
-          public outage-rate evidence is claimed here.
+          public outage-rate evidence is claimed here. In the public mainnet listing from 23 November to 7 December 2026,
+          about 0.40% of roughly 102.5 million tests failed. That is conformance health, not a calibrated outage rate.
         </p>
         <p>
           Two recent examples show the kind of bug the client channel stands for. They are narrative only and are not
           counted as a rate. On 8 February 2026 Nimbus nodes wrongly rejected a valid mainnet block and fell off the
-          canonical chain until restarted; the team traced it to a hashing-cache bug and fixed it in v26.2.0. In November 2026 Lighthouse
-          opened a fix (PR #10569) for a pubkey-cache flaw that could have split nodes around the upcoming Gloas fork;
-          it was still open, not merged, when checked on 17 November 2026, although some news reports called it merged.
+          canonical chain until restarted; the team traced it to a hashing-cache bug and fixed it in v26.2.0. On 26
+          November 2026 Lighthouse merged a fix (PR #10569) for a pubkey-cache flaw that could have split nodes around
+          the upcoming Gloas fork (the pull request was opened on 12 November).
         </p>
       </Chapter>
 
@@ -352,15 +380,23 @@ export function Essay({ year, scenario, onScenario }: Props) {
         </p>
         <p>
           Google’s whitepaper has an arXiv v2 (15 April 2026); its headline resource estimates are unchanged. The
-          ethereum.org quantum page was last updated 23 October 2026, but its “current activity” section is dated April
-          2026 and it still calls EIP-8141 “being considered” for Hegotá. The Hegotá meta EIP (EIP-8081) and ethereum.org’s
-          Hegotá page now list EIP-8141 (frame transactions, which let accounts move to post-quantum signatures) as
-          scheduled for inclusion; Hegotá is expected around Q2 2027 with no confirmed date. Whether it actually ships on
-          mainnet is tracked below as a milestone; it does not change the migration assumption.
+          ethereum.org quantum-resistance page was last updated 23 October 2026, but its “current activity” section is
+          dated April 2026 and it still calls EIP-8141 “being considered” for Hegotá. The Hegotá roadmap page (updated 16
+          October 2026) still lists FOCIL as the headliner. Both pages are now out of date.
         </p>
         <p>
-          Hardware type changes the picture. IonQ’s September 2026 estimate (arXiv 2609.05625) is a slower-hardware
-          counterpart to Google’s: about 1,450 logical qubits and roughly 40 million Toffoli gates, run on 19,397
+          At ACDE #250 on 3 December 2026, FOCIL (EIP-7805) champions withdrew it as the Hegotá headliner, citing new
+          classical attacks on cryptography from frontier AI labs; formal sign-off is due at ACDC on 10 December 2026.
+          The working target is a minimal post-quantum fork in March–April 2027, which is unconfirmed — team views on
+          timing ranged from the end of Q1 to May or June — with final scope due at ACDE #251 on 17 December 2026.
+          EIP-8141 was substantially rewritten around proof frames (mode 3) and a leanSPHINCS option; it is still a
+          Draft. Glamsterdam is set to activate on Hoodi on 15 December 2026; a 26 January 2027 mainnet date has been
+          proposed but not decided. The EIP-8141 / Hegotá milestone forecast on this page remains unset, and the
+          migration assumption is unchanged.
+        </p>
+        <p>
+          Hardware type changes the picture. IonQ’s September 2026 estimate (arXiv 2609.05625, also IACR ePrint
+          2026/1916; the arXiv copy is still v1) is a slower-hardware counterpart to Google’s: about 1,450 logical qubits and roughly 40 million Toffoli gates, run on 19,397
           physical trapped-ion qubits in about 25.7 days per attempt (success about 41% on a rigorous bound, 63% on a
           heuristic one). That is far fewer physical qubits than Google’s superconducting estimate but weeks instead of
           minutes, which matters most for keys already exposed on-chain rather than for catching a transaction in
@@ -370,11 +406,14 @@ export function Essay({ year, scenario, onScenario }: Props) {
           <strong>Official target vs unofficial signals.</strong> The EF Protocol cluster’s 7 September 2026 post sets
           a self-imposed target for Ethereum to be quantum-resistant across execution, consensus and data by December
           2029, says to plan for Q-day as early as 2030 as a deliberately aggressive assumption, and will reassess in
-          January 2027. Two earlier dates are unofficial: Justin Drake said at Devcon 8 it is his “hope” to finish by
-          December 2028 (reported by Cointelegraph, 4 November 2026), and Ethlabs proposed being post-quantum ready in
-          2027 (“pqai27”, 11 November 2026), which has not been adopted. None of these changes the migration
-          assumption on this page; the 2029 target is for protocol readiness, not for every user and dormant key
-          having moved.
+          January 2027. A 23 November 2026 EF post (PQAI #0) now treats AI as a more urgent risk than quantum, while
+          keeping 2029 as the internal deadline with that January review, and outlines hash-based validator keys so
+          finality no longer depends on elliptic curves, plus hash-based user accounts and blob commitments. Two earlier
+          dates are unofficial: Justin Drake said at Devcon 8 it is his “hope” to finish by December 2028 (reported by
+          Cointelegraph, 4 November 2026), and Ethlabs proposed being (plausibly) post-AI, post-quantum ready in 2027
+          (“pqai27”, 11 November 2026) — cryptography that rests on as few assumptions as possible, plausibly post-AI,
+          not provably — which has not been adopted. None of these changes the migration assumption on this page; the
+          2029 target is for protocol readiness, not for every user and dormant key having moved.
         </p>
       </Chapter>
 
@@ -394,6 +433,12 @@ export function Essay({ year, scenario, onScenario }: Props) {
           years; the 86% figure does not appear in the GRI report text. All of these are about breaking RSA-2048, not
           Ethereum’s signatures.
         </p>
+        <p>
+          The Metaculus RSA-2048 community forecast later moved earlier. The latest slice watched here (5 December 2026)
+          is about 2029.93 / 2033.10 / 2037.78 (December 2029 / February 2033 / October 2037). The model still uses the 17
+          November 2026 snapshot (2030.54 / 2033.87 / 2039.23); those knots are unchanged while the newer slice is being
+          watched. The question is about quantum factorization of RSA-2048, not a classical attack on elliptic curves.
+        </p>
         <ul className="subs">
           <li>Fréchet union bounds + named dependence scenarios (not fitted ρ)</li>
           <li>Liquidity vs crowd size vs resolution precision</li>
@@ -411,7 +456,8 @@ export function Essay({ year, scenario, onScenario }: Props) {
           avoids double-counting on a path. Fréchet–Hoeffding bounds use mean theft/client channel marginals — identification
           limits, not a fitted copula. Disabled channels are exactly zero. Prior registry records source scope, date,
           units, and kind (empirical / elicited / assumption / unidentified). Headline chart trajectories are scenario
-          means E[P(H|θ)] by year (epistemic bands remain draw quantiles).
+          means E[P(H|θ)] by year (epistemic bands remain draw quantiles). The headline covers only quantum theft and
+          client failures. Classical and AI-found cryptanalysis is recorded as a model omission and is not scored.
         </p>
         <p>
           Epistemic 50/80/95% bands are quantiles under parameter variation (model-spread), not frequentist CIs and not
@@ -428,14 +474,16 @@ export function Essay({ year, scenario, onScenario }: Props) {
         <p>
           <strong>Forward plan (not run):</strong> preregister milestones; score with log/Brier without lookahead; no
           hindsight backtesting claimed here. Milestones tracked so far: the Metaculus RSA-2048 question; a mainnet
-          post-quantum signature path for ordinary accounts; and EIP-8141 shipping with Hegotá (already scheduled for
-          inclusion as of November 2026, so only the mainnet step can still be scored).
+          post-quantum signature path for ordinary accounts; and EIP-8141 shipping with a post-quantum Hegotá fork
+          (FOCIL was withdrawn as headliner at ACDE #250 on 3 December 2026; a minimal March–April 2027 fork is targeted
+          but unconfirmed, with scope due 17 December; EIP-8141 is still a Draft after a proof-frame rewrite, so the
+          milestone forecast remains unset).
         </p>
       </Chapter>
 
       <Chapter id="sources" roman="XI" title="Sources">
         <p>
-          Same status labels as the cached evidence snapshot (13 sources reviewed in full, 4 in partial scope; six of them context or narrative only). Evidence
+          Same status labels as the cached evidence snapshot (17 sources reviewed in full, 5 in partial scope; eleven of them context or narrative only). Evidence
           was reviewed offline before publish; this page shows a static summary and does not fetch or scrape sources when
           opened. Published benchmark results are described from papers/pages — harnesses are not run here. Sources may
           inform mechanism notes but are not quantitatively fitted into leaf hazard rates; direct public calibrated rates

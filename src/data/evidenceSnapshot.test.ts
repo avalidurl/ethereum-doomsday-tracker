@@ -14,19 +14,19 @@ describe("EVIDENCE_SNAPSHOT checked-in record", () => {
     expect(EVIDENCE_SNAPSHOT.publicationDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(EVIDENCE_SNAPSHOT.title.toLowerCase()).toContain("cached");
     expect(EVIDENCE_SNAPSHOT.semantics.some((s) => /does not fetch/i.test(s))).toBe(true);
-    expect(EVIDENCE_SNAPSHOT.semantics.some((s) => /13 reviewed in full/i.test(s))).toBe(true);
+    expect(EVIDENCE_SNAPSHOT.semantics.some((s) => /17 reviewed in full/i.test(s))).toBe(true);
     expect(EVIDENCE_SNAPSHOT.semantics.some((s) => /not quantitatively fitted/i.test(s))).toBe(true);
   });
 
   it("shares one authoritative SOURCE_COVERAGE list with honest full/partial scopes", () => {
     expect(EVIDENCE_SNAPSHOT.sources).toBe(SOURCE_COVERAGE);
-    expect(SOURCE_COVERAGE.length).toBe(17);
+    expect(SOURCE_COVERAGE.length).toBe(22);
     const full = SOURCE_COVERAGE.filter((s) => s.coverage === "full");
     const partial = SOURCE_COVERAGE.filter((s) => s.coverage === "partial");
     expect(full.map((s) => s.id).sort()).toEqual(
-      ["anthropic-exploit-evals", "binance-7702", "causis", "drake-2028", "ef-pq", "ef-protocol-priorities", "ethlabs-pqai27", "evmbench", "google-ecdlp", "gri-2025", "lighthouse-10569", "nimbus-2026-02", "scone"].sort(),
+      ["anthropic-exploit-evals", "binance-7702", "causis", "drake-2028", "ef-bn254-warning", "ef-pq", "ef-pqai-0", "ef-protocol-priorities", "ethlabs-pqai27", "evmbench", "google-ecdlp", "gri-2025", "lighthouse-10569", "nimbus-2026-02", "openai-anthropic-crypto-2026-12-05", "scone", "us-joint-statement-2026-12-02"].sort(),
     );
-    expect(partial.map((s) => s.id).sort()).toEqual(["cyberchainbench", "hive", "ionq-ecdlp", "metaculus-rsa"].sort());
+    expect(partial.map((s) => s.id).sort()).toEqual(["cyberchainbench", "drake-x-2026-12-03", "hive", "ionq-ecdlp", "metaculus-rsa"].sort());
     for (const s of SOURCE_COVERAGE) {
       expect(s.url.startsWith("https://")).toBe(true);
       expect(s.statusLabel.toLowerCase()).toContain("reviewed offline");
@@ -41,9 +41,15 @@ describe("EVIDENCE_SNAPSHOT checked-in record", () => {
     for (const id of ["drake-2028", "ethlabs-pqai27"]) {
       expect(SOURCE_COVERAGE.find((s) => s.id === id)!.statusLabel).toMatch(/unofficial/i);
     }
-    for (const id of ["binance-7702", "nimbus-2026-02", "lighthouse-10569"]) {
+    for (const id of ["binance-7702", "nimbus-2026-02", "lighthouse-10569", "drake-x-2026-12-03", "ef-bn254-warning"]) {
       expect(SOURCE_COVERAGE.find((s) => s.id === id)!.statusLabel).toMatch(/narrative/i);
     }
+    expect(SOURCE_COVERAGE.find((s) => s.id === "drake-x-2026-12-03")!.statusLabel).toMatch(/speculative/i);
+    expect(SOURCE_COVERAGE.find((s) => s.id === "drake-x-2026-12-03")!.statusLabel).toMatch(/secondary/i);
+    expect(SOURCE_COVERAGE.find((s) => s.id === "ef-bn254-warning")!.statusLabel).toMatch(/Ethereum L1 is not at risk/i);
+    expect(SOURCE_COVERAGE.find((s) => s.id === "lighthouse-10569")!.statusLabel).toMatch(/merged 26 Nov 2026/i);
+    expect(SOURCE_COVERAGE.find((s) => s.id === "metaculus-rsa")!.statusLabel).toMatch(/being watched|not applied/i);
+    expect(SOURCE_COVERAGE.find((s) => s.id === "ef-pqai-0")!.statusLabel).toMatch(/context for the migration assumption/i);
     expect(SOURCE_COVERAGE.find((s) => s.id === "cyberchainbench")!.statusLabel).toMatch(/kept out of the base-layer estimate/i);
     expect(SOURCE_COVERAGE.find((s) => s.id === "hive")!.statusLabel).toMatch(/partial/i);
     expect(SOURCE_COVERAGE.find((s) => s.id === "hive")!.statusLabel).toMatch(/not a calibrated L1 outage rate/i);
@@ -73,7 +79,7 @@ describe("no network side effects on module load", () => {
     vi.stubGlobal("fetch", fetchSpy);
     vi.resetModules();
     const mod = await import("./evidenceSnapshot");
-    expect(mod.SOURCE_COVERAGE.length).toBe(17);
+    expect(mod.SOURCE_COVERAGE.length).toBe(22);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
