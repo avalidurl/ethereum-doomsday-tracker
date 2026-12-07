@@ -25,7 +25,7 @@ export type PriorEntry = {
 };
 
 export const REGISTRY_VERSION = "0.3.2";
-export const REGISTRY_AS_OF = "2026-11-17";
+export const REGISTRY_AS_OF = "2026-12-07";
 
 /** Metaculus 30596 — RSA-2048 factorization by QC (elicited crowd). NOT Ethereum ECDSA. */
 export const METACULUS_RSA_KNOTS: { year: number; cdf: number }[] = [
@@ -64,9 +64,9 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     sourceUrl: "https://www.metaculus.com/questions/30596/date-of-rsa-2048-quantum-factorization/",
     asOf: "2026-11-17",
     valueSummary:
-      "center≈Nov 2033 (2033.87); ~16 Jul 2030–26 Mar 2039; 26 forecasters on the page, 21 in the latest aggregation. Previous knots (2026-11-06/09): Sep 2033; Jun 2030–Feb 2039",
+      "center≈Nov 2033 (2033.87); ~16 Jul 2030–26 Mar 2039; 26 forecasters on the page, 21 in the latest aggregation (2026-11-17 snapshot, still the model knots). Latest watched slice (5 Dec 2026, not applied): 2029.93 / 2033.10 / 2037.78. Previous knots (2026-11-06/09): Sep 2033; Jun 2030–Feb 2039",
     notes:
-      "RSA-2048 ≠ secp256k1 ECDLP. Must not be copied as Ethereum L1 failure probability. Fine print: classical factorization annuls. Knots refreshed to the 2026-11-17 snapshot in v0.3.6 (owner-approved); affects the optional RSA-proxy timeline only, not the default ETH-assumption headline.",
+      "RSA-2048 ≠ secp256k1 ECDLP. Must not be copied as Ethereum L1 failure probability. Fine print: classical factorization annuls. Knots remain the 2026-11-17 snapshot from v0.3.6 (owner-approved; held in v0.3.7); affects the optional RSA-proxy timeline only, not the default ETH-assumption headline. A later 5 Dec 2026 slice (2029.93/2033.10/2037.78) is being watched and was not applied, because the forecast moved sharply after the December cryptanalysis news.",
   },
   {
     id: "gri_2025_rsa_crqc",
@@ -93,7 +93,7 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     asOf: "2026-11-06",
     valueSummary: "CDF knots 0.1@2032, 0.5@2038, 0.9@2046 (adjustable)",
     notes:
-      "Google PDF: ETH threat framed as at-rest (account/admin/code/consensus/DA). Resource estimates ≠ calendar year. arXiv 2603.28846 v2 (15 Apr 2026) keeps the headline estimates (≤1200 logical/≤90M Toffoli or ≤1450/≤70M; <500k physical). Slow-hardware counterpart: IonQ arXiv 2609.05625 (4 Sep 2026) — ~1450 logical qubits, ~39–40M Toffoli, 19,397 physical trapped-ion qubits, ~25.7 days per attempt (success 40.7% rigorous / 63% heuristic). Context only; knots unchanged.",
+      "Google PDF: ETH threat framed as at-rest (account/admin/code/consensus/DA). Resource estimates ≠ calendar year. arXiv 2603.28846 v2 (15 Apr 2026) keeps the headline estimates (≤1200 logical/≤90M Toffoli or ≤1450/≤70M; <500k physical). Slow-hardware counterpart: IonQ arXiv 2609.05625 (4 Sep 2026; also IACR ePrint 2026/1916; arXiv still v1) — ~1450 logical qubits, ~39–40M Toffoli, 19,397 physical trapped-ion qubits, ~25.7 days per attempt (success 40.7% rigorous / 63% heuristic). Context only; knots unchanged.",
   },
   {
     id: "eth_migration_complete_year",
@@ -101,12 +101,12 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     units: "calendar year",
     kind: "user_assumption",
     sourceScope:
-      "User-assumption knots; EF ethereum.org PQ page ontology (page last updated 2026-10-23; activity section dated April 2026). Context, not fitted: EF Protocol blog (2026-09-07) targets quantum resistance across execution, consensus and data by Dec 2029 and plans for Q-day as early as 2030; unofficial earlier signals: Justin Drake's Dec 2028 hope (Devcon 8, reported 2026-11-04) and the Ethlabs pqai27 proposal (2026-11-11, 2027).",
+      "User-assumption knots; EF ethereum.org PQ page ontology (page last updated 2026-10-23; activity section dated April 2026; now stale). Context, not fitted: EF Protocol blog (2026-09-07) targets quantum resistance across execution, consensus and data by Dec 2029 and plans for Q-day as early as 2030; EF PQAI #0 (2026-11-23) treats AI as a more urgent risk than quantum, keeps the 2029 internal deadline and a January review; ACDE #250 (2026-12-03) withdrew FOCIL as Hegotá headliner in favour of a minimal post-quantum fork targeted for Mar–Apr 2027 (unconfirmed, scope due 2026-12-17); unofficial earlier signals: Justin Drake's Dec 2028 hope (Devcon 8, reported 2026-11-04) and the Ethlabs pqai27 proposal (2026-11-11, (plausibly) post-AI / 2027).",
     sourceUrl: "https://ethereum.org/roadmap/security/quantum-resistance/",
     asOf: "2026-11-06",
     valueSummary: "CDF knots 0.1@2029, 0.5@2032, 0.9@2038 (adjustable)",
     notes:
-      "Unidentified from public sources; slider remains assumption. The EF Dec 2029 target is a self-imposed planning deadline (reassessed Jan 2027), not a completion date for user migration and residual cleanup, so the knots are unchanged.",
+      "Unidentified from public sources; slider remains assumption. The EF Dec 2029 target is a self-imposed planning deadline (reassessed Jan 2027), not a completion date for user migration and residual cleanup. Hegotá re-scope and PQAI #0 are context only. Knots unchanged in v0.3.7 (P4 held).",
   },
   {
     id: "quantum_theft_peak_hazard",
@@ -135,12 +135,12 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     units: "probability / year",
     kind: "unidentified",
     sourceScope:
-      "Hive public listing.jsonl is conformance health, not a calibrated finality-failure rate (dossier 2026-11-06).",
+      "Hive public listing.jsonl is conformance health, not a calibrated finality-failure rate (dossier 2026-11-06; 23 Nov–7 Dec 2026 window: 0.40% fails).",
     sourceUrl: "https://hive.ethpandaops.io/generic/listing.jsonl",
     asOf: "2026-11-06",
     valueSummary: "Default 0.005 — restored legacy unidentified assumption; Hive not used as rate",
     notes:
-      "Do not treat Hive fail counts as P(outage). Narrative examples only (not a rate): Nimbus mainnet fork-off 2026-02-08 (fixed in v26.2.0); Lighthouse PR #10569 pre-Gloas pubkey-cache fix (open as of 2026-11-17).",
+      "Do not treat Hive fail counts as P(outage). Narrative examples only (not a rate): Nimbus mainnet fork-off 2026-02-08 (fixed in v26.2.0); Lighthouse PR #10569 pre-Gloas pubkey-cache fix (merged 2026-11-26).",
   },
   {
     id: "scenario_client_stress_mult",
@@ -164,6 +164,19 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     valueSummary: "lreq_logical=6190; anchors N0,R2025,ECC_RATIO=0.38,BT_YEAR,Q0",
     notes:
       "Causis names GRI 2025 as its primary calibration benchmark and builds in the Metaculus crowd (~2033), so GRI, Metaculus and Causis count as one partly shared signal — do not stack them as independent. Its ECC_RATIO=0.38 comes from Roetteler et al. 2017 (~2,330 vs ~6,190 logical qubits); data.json has no entry for Google's 2026 ECDLP estimate.",
+  },
+  {
+    id: "classical_ai_cryptanalysis",
+    label: "Classical / AI-found cryptanalysis (narrative only)",
+    units: "none — not scored",
+    kind: "unidentified",
+    sourceScope:
+      "CISA/ONCD/NSA joint statement (2026-12-02, full); OpenAI and Anthropic joint statement (2026-12-05, full); EF BN254 warning (2026-12-06, full; “Ethereum L1 is not at risk”); secondary coverage of Justin Drake’s 2026-12-03 remarks (speculative). No public algorithm, runtime or independent review.",
+    sourceUrl: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    asOf: "2026-12-07",
+    valueSummary: "Not scored — narrative only; no number assigned. Outside H_Y (headline covers only quantum theft and client failures).",
+    notes:
+      "The model’s Theft leaf is quantum at-rest only, so this channel is a documented structural omission, not a fitted hazard. BN254 exposure is an app, rollup and bridge risk and sits outside the resolution criteria. BLS12-381 is noted under the client/consensus (finality) leaf with no separate number. Drake’s ~85-bit figure is marked speculative and was read only via secondary coverage.",
   },
 ];
 

@@ -55,7 +55,7 @@ export const PROSPECTIVE_SCORECARD: ForecastArchiveRow[] = [
     resolutionCriteria:
       "Yes if the Hegotá upgrade activates on mainnet with EIP-8141 (or its renumbered successor) included before resolveBy; No if Hegotá activates without it or nothing activates by then. Source: EIP-8081 (Hegotá meta EIP) and mainnet client releases.",
     notes:
-      "Migration-enabling milestone, not an Ethereum L1 failure. Status on 2026-11-17: already Scheduled for Inclusion in Hegotá (EIP-8081; decision reported from the 28 Aug 2026 All Core Devs call), with the spec still expected to change; ethereum.org lists Hegotá as expected Q2 2027, date not confirmed. The scheduling step resolved before this row existed, so it is recorded, not scored. forecastP unset until owner freezes a stated P.",
+      "Migration-enabling milestone, not an Ethereum L1 failure. Status on 2026-12-07: FOCIL (EIP-7805) was withdrawn as the Hegotá headliner at ACDE #250 (2026-12-03), with formal sign-off due at ACDC on 2026-12-10; the working target is a minimal post-quantum fork in March–April 2027 (unconfirmed), with final scope due at ACDE #251 on 2026-12-17. EIP-8141 was rewritten around proof frames and a leanSPHINCS option and is still a Draft. Glamsterdam Hoodi activation is 2026-12-15; a 2027-01-26 mainnet date has been proposed, not decided. ethereum.org Hegotá and quantum-resistance pages are stale. The November scheduling step is overtaken; forecastP remains unset until owner freezes a stated P.",
   },
 ];
 

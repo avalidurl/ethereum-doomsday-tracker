@@ -16,7 +16,7 @@ describe("Essay public copy", () => {
     expect(text).not.toMatch(/\bingest/i);
     expect(text).not.toContain("reference only / not ingested");
     // positive clarity anchors
-    expect(text).toMatch(/13 sources reviewed in full/);
+    expect(text).toMatch(/17 sources reviewed in full/);
     expect(text).toMatch(/not quantitatively fitted/);
     expect(text).toMatch(/harness is not run on this site/);
     // v0.3.5: blog vs paper EVMbench numbers credited separately
@@ -27,5 +27,12 @@ describe("Essay public copy", () => {
     expect(text).toMatch(/unofficial/);
     expect(text).toMatch(/narrative only/);
     expect(text).toMatch(/19,397/);
+    // v0.3.7: headline scope + classical/AI-found cluster + milestone refresh
+    expect(text).toMatch(/covers only (those two channels: )?quantum theft and client failures/);
+    expect(text).toMatch(/ethereum l1 is not at risk/);
+    expect(text).toMatch(/merged a fix \(pr #10569\)/);
+    expect(text).toMatch(/0\.40%/);
+    expect(text).toMatch(/iacr eprint 2026\/1916/);
+    expect(text).toMatch(/plausibly\) post-ai/);
   });
 });
