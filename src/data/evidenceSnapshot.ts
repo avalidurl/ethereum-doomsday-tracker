@@ -5,7 +5,7 @@ import { PAGE_UPDATED, PAGE_VERSION } from "../sim/model";
  * Shared by the cached evidence snapshot and the Sources table — keep them identical.
  *
  * Reader-facing distinctions (do not blur these):
- * - Reviewed offline = owner read the cited materials before publish (18 full, 6 partial).
+ * - Reviewed offline = owner read the cited materials before publish (19 full, 5 partial).
  * - Context / narrative only = cited for background or examples; feeds no number in the model.
  * - Published results described = numbers/claims taken from papers/pages; harnesses not run here.
  * - Informs mechanism only = may shape narrative/framing; not a quantitatively fitted leaf hazard.
@@ -229,10 +229,10 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     title: "EF: PQAI #2 — Cryptographic War Mode",
     url: "https://blog.ethereum.org/2026/12/08/pqai-2",
     listedDate: "2026-12-08",
-    coverage: "partial",
-    scope: "EF blog post: post-quantum work is the EF’s top priority; EF favours Hegotá on Mainnet in Q1 2027 for execution-layer post-quantum security; consensus-layer paths still being explored. Read from the rendered page, which may be incomplete",
+    coverage: "full",
+    scope: "EF blog post, read in full from its source text: post-quantum work is the EF’s top priority; EF favours Hegotá on Mainnet in Q1 2027 for execution-layer post-quantum security; consensus-layer paths still being explored",
     statusLabel:
-      "Reviewed offline · partial (rendered post, possibly incomplete) · context for the migration assumption; the assumption itself is unchanged; not a fitted migration-year prior",
+      "Reviewed offline · full (post) · context for the migration assumption; the assumption itself is unchanged; not a fitted migration-year prior",
     executedHere: false,
   },
   {
@@ -320,7 +320,7 @@ export const EVIDENCE_SNAPSHOT = {
   publicationDate: PAGE_UPDATED,
   timezoneNote: "Europe/Istanbul",
   semantics: [
-    "Twenty-four cited sources: 18 reviewed in full, 6 in partial scope (Hive public listing; Metaculus public embed; key sections of the IonQ and CyberChainBench papers; secondary coverage of Drake’s 3 December 2026 remarks; the rendered EF PQAI #2 post).",
+    "Twenty-four cited sources: 19 reviewed in full, 5 in partial scope (Hive public listing; Metaculus public embed; key sections of the IonQ and CyberChainBench papers; secondary coverage of Drake’s 3 December 2026 remarks).",
     "Thirteen are context or narrative only and feed no number: the EF 2029 target and the PQAI #0 and PQAI #2 notes, the ACDC #193 summary, Drake’s 2028 hope, the Ethlabs 2027 proposal, the Binance theft, two client-bug examples, the December 2026 classical and AI-found cryptanalysis statements (US agencies, OpenAI and Anthropic, the EF BN254 warning), and secondary coverage of Drake’s 3 December remarks.",
     "Reviewed offline before publish. This page shows a static summary — it does not fetch, scrape, or train on sources when opened.",
     "EVMbench, SCONE, Anthropic’s 2026 exploit study and CyberChainBench: published results are described from their papers/pages; those harnesses are not run on this site. They concern smart contracts, not the base layer.",
