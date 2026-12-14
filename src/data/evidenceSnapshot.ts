@@ -5,7 +5,7 @@ import { PAGE_UPDATED, PAGE_VERSION } from "../sim/model";
  * Shared by the cached evidence snapshot and the Sources table — keep them identical.
  *
  * Reader-facing distinctions (do not blur these):
- * - Reviewed offline = owner read the cited materials before publish (17 full, 5 partial).
+ * - Reviewed offline = owner read the cited materials before publish (18 full, 6 partial).
  * - Context / narrative only = cited for background or examples; feeds no number in the model.
  * - Published results described = numbers/claims taken from papers/pages; harnesses not run here.
  * - Informs mechanism only = may shape narrative/framing; not a quantitatively fitted leaf hazard.
@@ -197,9 +197,9 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     url: "https://ethereum.org/roadmap/security/quantum-resistance/",
     coverage: "full",
     scope:
-      "ethereum.org quantum-resistance roadmap page (last updated 23 Oct 2026; its activity section is dated April 2026; now stale against ACDE #250 and later EF posts)",
+      "ethereum.org quantum-resistance roadmap page, rewritten in December 2026: first half of 2027 target for quantum-resistant transactions on Mainnet (“a target, not a fixed date”); user migration afterwards has no fixed date",
     statusLabel:
-      "Reviewed offline · full (page last updated 23 Oct 2026; activity section dated April 2026; now stale) · informs migration-stage ontology; not a fitted migration-year prior",
+      "Reviewed offline · full (page as rewritten in December 2026; the footer still shows 23 Oct 2026) · informs migration-stage ontology; not a fitted migration-year prior",
     executedHere: false,
   },
   {
@@ -222,6 +222,28 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     scope: "EF blog post: AI treated as a more urgent risk than quantum; 2029 still the internal deadline, with a January review; hash-based keys, accounts and blob commitments",
     statusLabel:
       "Reviewed offline · full (post) · context for the migration assumption; the assumption itself is unchanged; not a fitted migration-year prior",
+    executedHere: false,
+  },
+  {
+    id: "ef-pqai-2",
+    title: "EF: PQAI #2 — Cryptographic War Mode",
+    url: "https://blog.ethereum.org/2026/12/08/pqai-2",
+    listedDate: "2026-12-08",
+    coverage: "partial",
+    scope: "EF blog post: post-quantum work is the EF’s top priority; EF favours Hegotá on Mainnet in Q1 2027 for execution-layer post-quantum security; consensus-layer paths still being explored. Read from the rendered page, which may be incomplete",
+    statusLabel:
+      "Reviewed offline · partial (rendered post, possibly incomplete) · context for the migration assumption; the assumption itself is unchanged; not a fitted migration-year prior",
+    executedHere: false,
+  },
+  {
+    id: "acdc-193",
+    title: "ACDC #193 meeting summary (Ethereum Magicians)",
+    url: "https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-193-december-10-2026/30538",
+    listedDate: "2026-12-10",
+    coverage: "full",
+    scope: "Meeting summary: FOCIL (EIP-7805) declined for inclusion; EIP-8483 post-quantum material registration scheduled for inclusion and made headliner; agreement in principle to limit mass slashing; PQ-Gasper and PQFast/PQOrbit both kept open; next fork named Izar",
+    statusLabel:
+      "Reviewed offline · full (summary) · context for the migration roadmap; not used in the model",
     executedHere: false,
   },
   {
@@ -275,9 +297,9 @@ export const SOURCE_COVERAGE: readonly SourceCoverage[] = [
     url: "https://www.metaculus.com/questions/30596/date-of-rsa-2048-quantum-factorization/",
     coverage: "partial",
     scope:
-      "Public embed: resolution criteria, fine print, background, community forecast (model knots still the 17 Nov 2026 snapshot; later 5 Dec 2026 slice 2029.93/2033.10/2037.78 is being watched, not applied; API history incomplete)",
+      "Public embed: resolution criteria, fine print, background, community forecast (model knots still the 17 Nov 2026 snapshot; later 9 Dec 2026 slice, n=24, about 2030.10/2033.21/2037.73 is being watched, not applied — a partial reversal of the post-2 Dec move; API history incomplete)",
     statusLabel:
-      "Reviewed offline · partial (criteria + forecast; model uses 17 Nov 2026 snapshot, centre Nov 2033; latest watched slice 5 Dec 2026 is 2029.93/2033.10/2037.78 and is not applied) · static summary on this page (not live-fetched) · optional RSA-proxy shape only; not ETH L1 odds",
+      "Reviewed offline · partial (criteria + forecast; model uses 17 Nov 2026 snapshot, centre Nov 2033; latest watched slice 9 Dec 2026, n=24, is about 2030.10/2033.21/2037.73, a partial reversal, and is not applied) · static summary on this page (not live-fetched) · optional RSA-proxy shape only; not ETH L1 odds",
     executedHere: false,
   },
 ] as const;
@@ -298,8 +320,8 @@ export const EVIDENCE_SNAPSHOT = {
   publicationDate: PAGE_UPDATED,
   timezoneNote: "Europe/Istanbul",
   semantics: [
-    "Twenty-two cited sources: 17 reviewed in full, 5 in partial scope (Hive public listing; Metaculus public embed; key sections of the IonQ and CyberChainBench papers; secondary coverage of Drake’s 3 December 2026 remarks).",
-    "Eleven are context or narrative only and feed no number: the EF 2029 target and PQAI #0 note, Drake’s 2028 hope, the Ethlabs 2027 proposal, the Binance theft, two client-bug examples, the December 2026 classical and AI-found cryptanalysis statements (US agencies, OpenAI and Anthropic, the EF BN254 warning), and secondary coverage of Drake’s 3 December remarks.",
+    "Twenty-four cited sources: 18 reviewed in full, 6 in partial scope (Hive public listing; Metaculus public embed; key sections of the IonQ and CyberChainBench papers; secondary coverage of Drake’s 3 December 2026 remarks; the rendered EF PQAI #2 post).",
+    "Thirteen are context or narrative only and feed no number: the EF 2029 target and the PQAI #0 and PQAI #2 notes, the ACDC #193 summary, Drake’s 2028 hope, the Ethlabs 2027 proposal, the Binance theft, two client-bug examples, the December 2026 classical and AI-found cryptanalysis statements (US agencies, OpenAI and Anthropic, the EF BN254 warning), and secondary coverage of Drake’s 3 December remarks.",
     "Reviewed offline before publish. This page shows a static summary — it does not fetch, scrape, or train on sources when opened.",
     "EVMbench, SCONE, Anthropic’s 2026 exploit study and CyberChainBench: published results are described from their papers/pages; those harnesses are not run on this site. They concern smart contracts, not the base layer.",
     "GRI, Metaculus and Causis are counted as one partly shared signal: Causis calibrates against GRI and builds in the Metaculus forecast.",
