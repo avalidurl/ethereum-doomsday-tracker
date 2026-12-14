@@ -1,5 +1,5 @@
 /**
- * Ethereum L1 systemic-security scenario model v0.3.8 (Hegotá/migration copy and classical-cryptanalysis narrative refreshed 2026-12-14; math unchanged from 0.3.6)
+ * Ethereum L1 systemic-security scenario model v0.3.9 (EF PQAI #2 source relabelled as read in full 2026-12-14; math unchanged from 0.3.6)
  *
  * Headline: unconditional scenario mean E[P(H_Y|θ)].
  * Fréchet: on mean channel marginals (theft, client) — same estimand family as the mean.
@@ -23,7 +23,7 @@ import {
 } from "./knots";
 import { sampleYearFromKnots } from "./knots";
 
-export const PAGE_VERSION = "0.3.8";
+export const PAGE_VERSION = "0.3.9";
 export const PAGE_UPDATED = "2026-12-14";
 export const ANCHOR_DATE = "2026-11-06";
 export const MODEL_VERSION = REGISTRY_VERSION;

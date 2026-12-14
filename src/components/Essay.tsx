@@ -502,7 +502,7 @@ export function Essay({ year, scenario, onScenario }: Props) {
 
       <Chapter id="sources" roman="XI" title="Sources">
         <p>
-          Same status labels as the cached evidence snapshot (18 sources reviewed in full, 6 in partial scope; thirteen of them context or narrative only). Evidence
+          Same status labels as the cached evidence snapshot (19 sources reviewed in full, 5 in partial scope; thirteen of them context or narrative only). Evidence
           was reviewed offline before publish; this page shows a static summary and does not fetch or scrape sources when
           opened. Published benchmark results are described from papers/pages — harnesses are not run here. Sources may
           inform mechanism notes but are not quantitatively fitted into leaf hazard rates; direct public calibrated rates

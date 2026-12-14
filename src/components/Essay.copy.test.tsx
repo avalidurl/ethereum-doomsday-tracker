@@ -16,7 +16,7 @@ describe("Essay public copy", () => {
     expect(text).not.toMatch(/\bingest/i);
     expect(text).not.toContain("reference only / not ingested");
     // positive clarity anchors
-    expect(text).toMatch(/18 sources reviewed in full/);
+    expect(text).toMatch(/19 sources reviewed in full/);
     expect(text).toMatch(/not quantitatively fitted/);
     expect(text).toMatch(/harness is not run on this site/);
     // v0.3.5: blog vs paper EVMbench numbers credited separately
