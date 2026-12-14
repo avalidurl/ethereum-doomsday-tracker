@@ -204,8 +204,13 @@ export function Essay({ year, scenario, onScenario }: Props) {
         <p>
           Secondary coverage of remarks by Justin Drake on 3 December reports a claim that secp256k1 can no longer be
           considered unconditionally safe, and a speculative figure of about 85-bit security under a 2^(n/3) scenario he
-          marked as speculation. The X post itself was not reviewed here. This whole cluster is narrative only: it is not
-          given a probability and does not move the headline.
+          marked as speculation. The X post itself was not reviewed here. As of 12 December 2026 there is still no public
+          algorithm, runtime or reproduction of the claimed attack.
+        </p>
+        <p>
+          At ACDC #193 on 10 December 2026, developers agreed in principle to limit mass slashing events as a mitigation
+          in case BLS signatures break. That is relevant to the Conflict and finality part of the client-failure leaf.
+          This whole cluster is narrative only: it is not given a probability and does not move the headline.
         </p>
         <ul className="subs">
           <li>Application security is separate</li>
@@ -380,19 +385,32 @@ export function Essay({ year, scenario, onScenario }: Props) {
         </p>
         <p>
           Google’s whitepaper has an arXiv v2 (15 April 2026); its headline resource estimates are unchanged. The
-          ethereum.org quantum-resistance page was last updated 23 October 2026, but its “current activity” section is
-          dated April 2026 and it still calls EIP-8141 “being considered” for Hegotá. The Hegotá roadmap page (updated 16
-          October 2026) still lists FOCIL as the headliner. Both pages are now out of date.
+          ethereum.org quantum-resistance page was rewritten in December 2026. It now says that, as of December 2026,
+          the target is the first half of 2027 for quantum-resistant transactions on Mainnet, and that “this is a target,
+          not a fixed date”. It says wallets, apps and users move afterwards, which “will take time, and there is no
+          fixed date”. The Hegotá roadmap page (updated 16 October 2026) still lists FOCIL as the headliner and is out of
+          date.
         </p>
         <p>
           At ACDE #250 on 3 December 2026, FOCIL (EIP-7805) champions withdrew it as the Hegotá headliner, citing new
-          classical attacks on cryptography from frontier AI labs; formal sign-off is due at ACDC on 10 December 2026.
-          The working target is a minimal post-quantum fork in March–April 2027, which is unconfirmed — team views on
-          timing ranged from the end of Q1 to May or June — with final scope due at ACDE #251 on 17 December 2026.
+          classical attacks on cryptography from frontier AI labs. At ACDC #193 on 10 December 2026, FOCIL was formally
+          declined for inclusion (DFI), and EIP-8483 (post-quantum material registration for validators) was scheduled
+          for inclusion (SFI) and became the headliner. The EF’s PQAI #2 post (“Cryptographic War Mode”, 8 December 2026)
+          says the EF favours targeting a release of Hegotá on Mainnet in Q1 2027, which would give full in-protocol
+          post-quantum security on the execution layer; paths for making the consensus layer post-quantum are still
+          being explored, with PQ-Gasper and PQFast (also called PQOrbit) both kept open. The next fork after Hegotá is
+          named Izar. The final scope decision is still due at ACDE #251 on 17 December 2026.
+        </p>
+        <p>
+          Earlier in December the working target was a minimal post-quantum fork in March–April 2027 (unconfirmed).
           EIP-8141 was substantially rewritten around proof frames (mode 3) and a leanSPHINCS option; it is still a
           Draft. Glamsterdam is set to activate on Hoodi on 15 December 2026; a 26 January 2027 mainnet date has been
-          proposed but not decided. The EIP-8141 / Hegotá milestone forecast on this page remains unset, and the
-          migration assumption is unchanged.
+          proposed but not decided. The EIP-8141 / Hegotá milestone forecast on this page remains unset.
+        </p>
+        <p>
+          The H1 2027 protocol target is about when post-quantum transactions could be available on Mainnet. It is not
+          a substitute for the migration assumption on this page, which models how fast at-risk ETH actually moves —
+          something the ethereum.org page says has no fixed date. The migration assumption is unchanged.
         </p>
         <p>
           Hardware type changes the picture. IonQ’s September 2026 estimate (arXiv 2609.05625, also IACR ePrint
@@ -434,10 +452,11 @@ export function Essay({ year, scenario, onScenario }: Props) {
           Ethereum’s signatures.
         </p>
         <p>
-          The Metaculus RSA-2048 community forecast later moved earlier. The latest slice watched here (5 December 2026)
-          is about 2029.93 / 2033.10 / 2037.78 (December 2029 / February 2033 / October 2037). The model still uses the 17
-          November 2026 snapshot (2030.54 / 2033.87 / 2039.23); those knots are unchanged while the newer slice is being
-          watched. The question is about quantum factorization of RSA-2048, not a classical attack on elliptic curves.
+          The Metaculus RSA-2048 community forecast moved earlier after the December cryptanalysis news. The latest
+          slice watched here (9 December 2026, 24 forecasters) is about 2030.10 / 2033.21 / 2037.73 (February 2030 /
+          March 2033 / September 2037), a partial reversal of that earlier move. The model still uses the 17 November
+          2026 snapshot (2030.54 / 2033.87 / 2039.23); those knots are unchanged while the newer slice is being watched.
+          The question is about quantum factorization of RSA-2048, not a classical attack on elliptic curves.
         </p>
         <ul className="subs">
           <li>Fréchet union bounds + named dependence scenarios (not fitted ρ)</li>
@@ -475,15 +494,15 @@ export function Essay({ year, scenario, onScenario }: Props) {
           <strong>Forward plan (not run):</strong> preregister milestones; score with log/Brier without lookahead; no
           hindsight backtesting claimed here. Milestones tracked so far: the Metaculus RSA-2048 question; a mainnet
           post-quantum signature path for ordinary accounts; and EIP-8141 shipping with a post-quantum Hegotá fork
-          (FOCIL was withdrawn as headliner at ACDE #250 on 3 December 2026; a minimal March–April 2027 fork is targeted
-          but unconfirmed, with scope due 17 December; EIP-8141 is still a Draft after a proof-frame rewrite, so the
-          milestone forecast remains unset).
+          (FOCIL was formally declined for inclusion at ACDC #193 on 10 December 2026, and EIP-8483 is now the headliner;
+          the EF favours Hegotá on Mainnet in Q1 2027, with final scope due 17 December; EIP-8141 is still a Draft after
+          a proof-frame rewrite, so the milestone forecast remains unset).
         </p>
       </Chapter>
 
       <Chapter id="sources" roman="XI" title="Sources">
         <p>
-          Same status labels as the cached evidence snapshot (17 sources reviewed in full, 5 in partial scope; eleven of them context or narrative only). Evidence
+          Same status labels as the cached evidence snapshot (18 sources reviewed in full, 6 in partial scope; thirteen of them context or narrative only). Evidence
           was reviewed offline before publish; this page shows a static summary and does not fetch or scrape sources when
           opened. Published benchmark results are described from papers/pages — harnesses are not run here. Sources may
           inform mechanism notes but are not quantitatively fitted into leaf hazard rates; direct public calibrated rates

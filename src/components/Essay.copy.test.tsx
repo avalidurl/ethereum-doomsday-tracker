@@ -16,7 +16,7 @@ describe("Essay public copy", () => {
     expect(text).not.toMatch(/\bingest/i);
     expect(text).not.toContain("reference only / not ingested");
     // positive clarity anchors
-    expect(text).toMatch(/17 sources reviewed in full/);
+    expect(text).toMatch(/18 sources reviewed in full/);
     expect(text).toMatch(/not quantitatively fitted/);
     expect(text).toMatch(/harness is not run on this site/);
     // v0.3.5: blog vs paper EVMbench numbers credited separately
@@ -34,5 +34,16 @@ describe("Essay public copy", () => {
     expect(text).toMatch(/0\.40%/);
     expect(text).toMatch(/iacr eprint 2026\/1916/);
     expect(text).toMatch(/plausibly\) post-ai/);
+    // v0.3.8: P8 roadmap copy + P9 classical-hazard narrative, no odds change
+    expect(text).toMatch(/formally\s+declined for inclusion/);
+    expect(text).toMatch(/eip-8483/);
+    expect(text).toMatch(/named izar/);
+    expect(text).toMatch(/pqfast/);
+    expect(text).toMatch(/a target,\s+not a fixed date/);
+    expect(text).toMatch(/not\s+a substitute for the migration assumption/);
+    expect(text).toMatch(/no public\s+algorithm, runtime or reproduction/);
+    expect(text).toMatch(/limit mass slashing/);
+    expect(text).toMatch(/2030\.10 \/ 2033\.21 \/ 2037\.73/);
+    expect(text).not.toMatch(/both pages are now out of date/);
   });
 });

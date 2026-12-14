@@ -25,7 +25,7 @@ export type PriorEntry = {
 };
 
 export const REGISTRY_VERSION = "0.3.2";
-export const REGISTRY_AS_OF = "2026-12-07";
+export const REGISTRY_AS_OF = "2026-12-14";
 
 /** Metaculus 30596 — RSA-2048 factorization by QC (elicited crowd). NOT Ethereum ECDSA. */
 export const METACULUS_RSA_KNOTS: { year: number; cdf: number }[] = [
@@ -64,9 +64,9 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     sourceUrl: "https://www.metaculus.com/questions/30596/date-of-rsa-2048-quantum-factorization/",
     asOf: "2026-11-17",
     valueSummary:
-      "center≈Nov 2033 (2033.87); ~16 Jul 2030–26 Mar 2039; 26 forecasters on the page, 21 in the latest aggregation (2026-11-17 snapshot, still the model knots). Latest watched slice (5 Dec 2026, not applied): 2029.93 / 2033.10 / 2037.78. Previous knots (2026-11-06/09): Sep 2033; Jun 2030–Feb 2039",
+      "center≈Nov 2033 (2033.87); ~16 Jul 2030–26 Mar 2039; 26 forecasters on the page, 21 in the latest aggregation (2026-11-17 snapshot, still the model knots). Latest watched slice (9 Dec 2026, n=24, not applied): about 2030.10 / 2033.21 / 2037.73, a partial reversal of the post-2 Dec move. Previous knots (2026-11-06/09): Sep 2033; Jun 2030–Feb 2039",
     notes:
-      "RSA-2048 ≠ secp256k1 ECDLP. Must not be copied as Ethereum L1 failure probability. Fine print: classical factorization annuls. Knots remain the 2026-11-17 snapshot from v0.3.6 (owner-approved; held in v0.3.7); affects the optional RSA-proxy timeline only, not the default ETH-assumption headline. A later 5 Dec 2026 slice (2029.93/2033.10/2037.78) is being watched and was not applied, because the forecast moved sharply after the December cryptanalysis news.",
+      "RSA-2048 ≠ secp256k1 ECDLP. Must not be copied as Ethereum L1 failure probability. Fine print: classical factorization annuls. Knots remain the 2026-11-17 snapshot from v0.3.6 (owner-approved; held in v0.3.7 and v0.3.8); affects the optional RSA-proxy timeline only, not the default ETH-assumption headline. A later 9 Dec 2026 slice (n=24; about 2030.10/2033.21/2037.73) is being watched and was not applied; it partly reverses the sharp move after the December cryptanalysis news.",
   },
   {
     id: "gri_2025_rsa_crqc",
@@ -101,12 +101,12 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     units: "calendar year",
     kind: "user_assumption",
     sourceScope:
-      "User-assumption knots; EF ethereum.org PQ page ontology (page last updated 2026-10-23; activity section dated April 2026; now stale). Context, not fitted: EF Protocol blog (2026-09-07) targets quantum resistance across execution, consensus and data by Dec 2029 and plans for Q-day as early as 2030; EF PQAI #0 (2026-11-23) treats AI as a more urgent risk than quantum, keeps the 2029 internal deadline and a January review; ACDE #250 (2026-12-03) withdrew FOCIL as Hegotá headliner in favour of a minimal post-quantum fork targeted for Mar–Apr 2027 (unconfirmed, scope due 2026-12-17); unofficial earlier signals: Justin Drake's Dec 2028 hope (Devcon 8, reported 2026-11-04) and the Ethlabs pqai27 proposal (2026-11-11, (plausibly) post-AI / 2027).",
+      "User-assumption knots; EF ethereum.org PQ page ontology (rewritten December 2026: H1 2027 target for PQ transactions on Mainnet, “a target, not a fixed date”; user migration afterwards has no fixed date). Context, not fitted: EF Protocol blog (2026-09-07) targets quantum resistance across execution, consensus and data by Dec 2029 and plans for Q-day as early as 2030; EF PQAI #0 (2026-11-23) treats AI as a more urgent risk than quantum, keeps the 2029 internal deadline and a January review; ACDE #250 (2026-12-03) withdrew FOCIL as Hegotá headliner in favour of a minimal post-quantum fork targeted for Mar–Apr 2027 (unconfirmed); ACDC #193 (2026-12-10) formally declined FOCIL (DFI) and scheduled EIP-8483 (PQ material registration) for inclusion as headliner; EF PQAI #2 (2026-12-08) favours Hegotá on Mainnet in Q1 2027 for execution-layer PQ, consensus-layer path open (PQ-Gasper vs PQFast/PQOrbit); next fork named Izar; final scope due at ACDE #251 on 2026-12-17; unofficial earlier signals: Justin Drake's Dec 2028 hope (Devcon 8, reported 2026-11-04) and the Ethlabs pqai27 proposal (2026-11-11, (plausibly) post-AI / 2027).",
     sourceUrl: "https://ethereum.org/roadmap/security/quantum-resistance/",
     asOf: "2026-11-06",
     valueSummary: "CDF knots 0.1@2029, 0.5@2032, 0.9@2038 (adjustable)",
     notes:
-      "Unidentified from public sources; slider remains assumption. The EF Dec 2029 target is a self-imposed planning deadline (reassessed Jan 2027), not a completion date for user migration and residual cleanup. Hegotá re-scope and PQAI #0 are context only. Knots unchanged in v0.3.7 (P4 held).",
+      "Unidentified from public sources; slider remains assumption. The EF Dec 2029 target is a self-imposed planning deadline (reassessed Jan 2027), not a completion date for user migration and residual cleanup. Hegotá re-scope, PQAI #0 and PQAI #2 are context only. The H1 2027 protocol-availability target is not a substitute for these knots, which model how fast at-risk ETH moves. Knots unchanged in v0.3.8 (P4 held).",
   },
   {
     id: "quantum_theft_peak_hazard",
@@ -171,12 +171,12 @@ export const PRIOR_REGISTRY: PriorEntry[] = [
     units: "none — not scored",
     kind: "unidentified",
     sourceScope:
-      "CISA/ONCD/NSA joint statement (2026-12-02, full); OpenAI and Anthropic joint statement (2026-12-05, full); EF BN254 warning (2026-12-06, full; “Ethereum L1 is not at risk”); secondary coverage of Justin Drake’s 2026-12-03 remarks (speculative). No public algorithm, runtime or independent review.",
+      "CISA/ONCD/NSA joint statement (2026-12-02, full); OpenAI and Anthropic joint statement (2026-12-05, full); EF BN254 warning (2026-12-06, full; “Ethereum L1 is not at risk”); secondary coverage of Justin Drake’s 2026-12-03 remarks (speculative). No public algorithm, runtime or reproduction as of 2026-12-12.",
     sourceUrl: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
     asOf: "2026-12-07",
     valueSummary: "Not scored — narrative only; no number assigned. Outside H_Y (headline covers only quantum theft and client failures).",
     notes:
-      "The model’s Theft leaf is quantum at-rest only, so this channel is a documented structural omission, not a fitted hazard. BN254 exposure is an app, rollup and bridge risk and sits outside the resolution criteria. BLS12-381 is noted under the client/consensus (finality) leaf with no separate number. Drake’s ~85-bit figure is marked speculative and was read only via secondary coverage.",
+      "The model’s Theft leaf is quantum at-rest only, so this channel is a documented structural omission, not a fitted hazard. BN254 exposure is an app, rollup and bridge risk and sits outside the resolution criteria. BLS12-381 is noted under the client/consensus (finality) leaf with no separate number. At ACDC #193 (2026-12-10) developers agreed in principle to limit mass slashing as a mitigation in case BLS breaks — relevant to the Conflict/finality leaf, still no number. Drake’s ~85-bit figure is marked speculative and was read only via secondary coverage.",
   },
 ];
 
